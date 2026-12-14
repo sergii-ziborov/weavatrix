@@ -1,9 +1,41 @@
 ﻿# Benchmark report
 
-Current release evidence was measured on 2026-08-03 on the same Windows
-workstation. Historical component and in-process graph measurements remain
-below so changes in methodology are visible rather than silently replacing old
-numbers.
+## Agent lookup on the installed MCP server · 2026-12-14
+
+Weavatrix 1.17.20 (engine 2.17.18) resolved `build_parallel_server` to
+[parallel.rs:69](https://github.com/sergii-ziborov/weavatrix/blob/3a10a19/src/mcp/server/parallel.rs#L69)
+and found its caller `serve_mcp` at
+[main.rs:59](https://github.com/sergii-ziborov/weavatrix/blob/3a10a19/src/main.rs#L59).
+The harness checks both locations against source on each run. It also checks
+the graph counts across calls. All 30 symbol lookups passed. This is one
+Rust example repeated for timing. It cannot establish recall across a
+repository or a time saving over text search.
+
+| Installed npm CLI over stdio | Samples | Median |
+| --- | ---: | ---: |
+| Spawn through initialization, tool list and first graph stats | 3 | 71.861 ms |
+| `graph_stats` on the loaded graph | 60 | 0.79 ms |
+| `go_to_definition` on the loaded graph | 15 | 0.13 ms |
+| `find_references` on the loaded graph | 15 | 0.32 ms |
+
+The three processes used separate temporary home directories on an Apple M4
+with 24 GiB RAM, macOS 27.2 arm64 and Node.js 24.22.3. The OS file cache was
+shared. The checkout had 236 indexed files, 1,764 nodes and 3,421 edges.
+Each process listed 66 tools, then ran its calls sequentially. Per-call times
+use the existing harness’s 0.01 ms resolution. [Raw samples and catalog](../benchmark-results/mcp-1.17.20-agent-lookup.json).
+
+From the host repository root, run the following commands to reproduce the check.
+
+```sh
+bench=$(mktemp -d)
+git clone -q . "$bench/fixture"
+git -C "$bench/fixture" checkout -q --detach 3a10a19cb0d91933ca59135fd95fef2a3be05baa
+npm install --prefix "$bench" --ignore-scripts --no-audit --no-fund weavatrix@1.17.20
+WEAVATRIX_BIN="$bench/node_modules/.bin/weavatrix" node scripts/benchmark-agent-lookup.mjs "$bench/fixture"
+```
+
+The comparisons below used older builds and different inputs. Their speedup
+ratios do not describe the current release.
 
 ## Installed npm MCP boundary: 1.2.0 / engine 2.1.1 vs JavaScript 0.3.15
 
