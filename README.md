@@ -1,6 +1,6 @@
 # Weavatrix — native MCP repository intelligence
 
-<img src="plugins/weavatrix/assets/logo.svg" alt="Weavatrix logo" width="88" align="right">
+<img src="https://weavatrix.com/assets/weavatrix-mark.png" alt="Weavatrix" width="64" height="64">
 
 [![CI](https://github.com/sergii-ziborov/weavatrix/actions/workflows/ci.yml/badge.svg)](https://github.com/sergii-ziborov/weavatrix/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/weavatrix.svg)](https://www.npmjs.com/package/weavatrix)

@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="7" y="7" width="86" height="86" rx="16" fill="#0b0d14"/><line x1="30" y1="30" x2="72" y2="44" stroke="#7c6cff" stroke-width="8"/><line x1="30" y1="30" x2="44" y2="74" stroke="#40e0c8" stroke-width="8"/><circle cx="30" cy="30" r="13" fill="#7c6cff"/><circle cx="72" cy="44" r="10" fill="#40e0c8"/><circle cx="44" cy="74" r="10" fill="#f0f2f8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Weavatrix</title>
+  <rect width="48" height="48" rx="10" fill="#181b15"/>
+  <g fill="#181b15" stroke="#dbf882" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 15l12 9 14-12m-14 12v13M10 15l1 22h11" fill="none"/>
+    <circle cx="10" cy="15" r="3"/>
+    <circle cx="36" cy="12" r="3"/>
+    <circle cx="22" cy="24" r="3"/>
+    <circle cx="22" cy="37" r="3"/>
+  </g>
+</svg>

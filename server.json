@@ -4,7 +4,7 @@
   "title": "Weavatrix",
   "description": "Native Weavatrix MCP: 66 tools for code, local CI, n8n, Dify, agents, Mermaid, Web3.",
   "repository": {
-    "url": "https://github.com/Weavatrix/weavatrix",
+    "url": "https://github.com/sergii-ziborov/weavatrix",
     "source": "github"
   },
   "version": "1.17.20",
@@ -32,6 +32,15 @@
           "default": ".",
           "isRequired": false
         }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://weavatrix.com/assets/weavatrix-mark.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
       ]
     }
   ]
