@@ -12,7 +12,7 @@ Part of the [Weavatrix ecosystem](https://weavatrix.com/ecosystem): evidence inf
 
 Weavatrix is a native MCP server that indexes a local checkout and gives
 coding agents source locations for definitions, callers and dependencies.
-Version 1.17.20 uses `weavatrix-rust` 2.17.18. Its default `all` profile
+Version 1.17.21 uses `weavatrix-rust` 2.17.23. Its default `all` profile
 advertises [66 tools](#the-66-operations) through `tools/list`.
 Smaller profiles expose subsets.
 
@@ -78,7 +78,7 @@ The same source is distributed in two forms:
 | Distribution | Install | Best for |
 | --- | --- | --- |
 | `weavatrix` on crates.io | `cargo install weavatrix` | Rust-first environments and source builds |
-| `weavatrix` on npm | `npx -y weavatrix@1.17.20 mcp <repo>` | Ready-made cross-platform binaries without a Rust toolchain |
+| `weavatrix` on npm | `npx -y weavatrix@1.17.21 mcp <repo>` | Ready-made cross-platform binaries without a Rust toolchain |
 
 The npm package exists for convenience; it does not contain a different
 JavaScript engine. Both distributions run the same native adapter and the same
@@ -192,7 +192,7 @@ process cwd — and avoid running both a user MCP and the plugin at once:
   "mcpServers": {
     "weavatrix": {
       "command": "npx",
-      "args": ["-y", "weavatrix@1.17.20", "mcp", "${workspaceFolder}", "--output-format=structured"]
+      "args": ["-y", "weavatrix@1.17.21", "mcp", "${workspaceFolder}", "--output-format=structured"]
     }
   }
 }
@@ -201,14 +201,14 @@ process cwd — and avoid running both a user MCP and the plugin at once:
 Profiles expose bounded views of the same engine:
 
 ```sh
-npx -y weavatrix@1.17.20 mcp . --profile=all
-npx -y weavatrix@1.17.20 mcp . --profile=code
-npx -y weavatrix@1.17.20 mcp . --profile=seo
-npx -y weavatrix@1.17.20 mcp . --profile=n8n
-npx -y weavatrix@1.17.20 mcp . --profile=dify
-npx -y weavatrix@1.17.20 mcp . --profile=agent
-npx -y weavatrix@1.17.20 mcp . --profile=diagram
-npx -y weavatrix@1.17.20 mcp . --profile=web3
+npx -y weavatrix@1.17.21 mcp . --profile=all
+npx -y weavatrix@1.17.21 mcp . --profile=code
+npx -y weavatrix@1.17.21 mcp . --profile=seo
+npx -y weavatrix@1.17.21 mcp . --profile=n8n
+npx -y weavatrix@1.17.21 mcp . --profile=dify
+npx -y weavatrix@1.17.21 mcp . --profile=agent
+npx -y weavatrix@1.17.21 mcp . --profile=diagram
+npx -y weavatrix@1.17.21 mcp . --profile=web3
 ```
 
 The npm package contains native binaries for Windows x64/arm64, macOS
@@ -422,7 +422,7 @@ workflow file alone never establishes a passing gate.
 
 ## How to call each operation
 
-These descriptions come from `tools/list` on MCP 1.17.20 with `--profile=all`. Check each tool’s `inputSchema` for accepted parameters. Every call may also pass `output_format` (`json` by default; `structured` drops the text mirror), `expected_repository` (the call fails when the active root differs), `repository` (a child directory of the launch root; the process pin does not move), and `agent` (stored on `list_known_repos`, default `unset`).
+These descriptions come from `tools/list` on MCP 1.17.21 with `--profile=all`. Check each tool’s `inputSchema` for accepted parameters. Every call may also pass `output_format` (`json` by default; `structured` drops the text mirror), `expected_repository` (the call fails when the active root differs), `repository` (a child directory of the launch root; the process pin does not move), and `agent` (stored on `list_known_repos`, default `unset`).
 
 **`graph_stats`.** Graph size, relation counts, the evidence split, and build freshness for the active repository. evidence counts edges that carry extractor evidence; `evidence_share` is that split, not a coverage percentage. freshness.state CURRENT means the loaded snapshot still matches the revision it was built from, not that a disk walk just ran. `include_capabilities` attaches the compiled capability matrix. revision is the scan revision; `repository_context` adds the root, Git HEAD, and `graph_age_seconds` (wall-clock age). Every walk skips .git, .hg, .svn, .venv, __pycache__, `node_modules`, target, vendor, and agent worktrees (.worktrees, .claude/worktrees) at any depth, and build, dist, and coverage only directly under the root; a nested build/ is source. `scan_exclusions.directories` lists, at most 20, skipped directories holding files the graph would read that the repository's own ignore files do not exclude, each with path, reason, and `candidate_files`; reason `git_info_exclude` or `git_global_excludes` marks a directory only .git/info/exclude or the global excludes file removes (honoured at a work tree root, as Git does); truncated says more may qualify. `non_product_node_kinds` counts nodes from tests, fixtures, data files and cfg(test) modules; `node_kinds` minus it is the product census.
 
@@ -438,11 +438,11 @@ These descriptions come from `tools/list` on MCP 1.17.20 with `--profile=all`. C
 
 **`get_dependents`.** Bounded transitive reverse blast radius: who depends on one symbol (label) or on the declarations in one file (path). With both, an ambiguous label is the declaration in that file. The seed and each dependent are id, label, kind, language, and span. depth and `max_nodes` bound the walk; `seed_count` counts the seeds and omitted.count the hops the cap cut. A missing label, or an ambiguous one without a distinguishing path, is an error that lists ids.
 
-**`change_impact`.** Read-only blast radius of a change. files (or the deprecated target alias) names files: a file with no measured diff seeds its symbols as change `file_scope`, a hypothetical scope and not a git edit. base, `base_ref`, `head_ref`, or diff selects a measured change. status stays COMPLETE when the tool ran: read `evidence_completeness` and `stop_reason` (`MAX_NODES` means the combined `max_nodes` cap omitted nodes). Impacted nodes are id, label, kind, language, and span; `impact_witnesses` rows name their node by `node_id`, and contains rows are counted on `impact_witnesses_contains_omitted` instead of listed. `changed_symbols` lists walked edits first; a `line_shift` only moved and is never walked. `changed_files` keeps 100 rows and git.changes 20, each with _total and _truncated, unless `response_detail` is full. Measured coverage and `ci_protection` are not included.
+**`change_impact`.** Read-only blast radius of a change. files (or the deprecated target alias) names files: a file with no measured diff seeds its symbols as change `file_scope`, a hypothetical scope and not a git edit. base, `base_ref`, `head_ref`, or diff selects a measured change. status stays COMPLETE when the tool ran: read `evidence_completeness` and `stop_reason` (`MAX_NODES` means the combined `max_nodes` cap omitted nodes). Impacted nodes are id, label, kind, language, and span; `impact_witnesses` rows name their node by `node_id`, and contains rows are counted on `impact_witnesses_contains_omitted` instead of listed. `changed_symbols` lists walked edits first; a `line_shift` only moved and is never walked. `changed_files` keeps 100 rows and git.changes 20, each with _total and _truncated, unless `response_detail` is full. `token_budget` fits the top-level answer, prioritizing changed symbols, nearby production dependents and their witnesses. It reports omitted rows, and a budget below the minimum reply is an error. Measured coverage and `ci_protection` are not included.
 
 **`map_stacktrace`.** Map stack-trace text onto repository files and symbols; text is the raw trace and is required. A frame that names a repository file resolves when its line maps onto a node; frames outside the repository stay unresolved. `max_frames` caps the mapped frames; `total_frames` counts them all and a cut is INCOMPLETE. No debugger is attached, no remote symbol is fetched, and no code runs.
 
-**`select_tests`.** Select the test files a change most plausibly needs to run. Pass files (or the deprecated target alias) or a git range through base, `base_ref`, `head_ref`, or diff. Evidence: a changed test file; a changed source file's own tests (`in_file_tests`, with the test names); runner name overlap; a dependent within depth (default and maximum 6); a `dispatch_key`. A dispatch hub is a function whose calls fan out through 6 or more match or switch arms keyed by string literals, such as a tool registry: a suite that names, as a string literal, a key whose handler reaches the change gets `dispatch_key` (`key`, `hub`, `via`), and a suite that reaches the change only through the hub's file without naming such a key is a `hub_dependent`, listed by path in `weak_tests` and counted in `weak_total`, never in `tests`. `dispatch_keys` lists the reaching keys. A parent-directory mention (at least 5 characters, not generic such as src or tests) ranks after code evidence; within each, suites order by that evidence's distance, strongest reason, reason count, then path. Each suite lists 3 reasons and `reasons_total`. `status` is `INCOMPLETE` when a bound in `limits` (`max_depth`, `max_nodes`, `max_work`, `max_symbols`) cut a walk; `unindexed_files` are changed files the graph lacks. An empty tests array means no static match, not that the repository has no tests. `coverage_evidence.present` stays false: no per-test coverage is read. `max_tests` caps `tests` plus `weak_tests` (default 100, maximum 500); `max_nodes` caps the dependent walk (default 1000, maximum 2000) and 4 times it the symbol walk. Tests are not run.
+**`select_tests`.** Select the test files a change most plausibly needs to run. detail=plan reports at most five tests by default, starting with changed suites and then concrete calls to changed symbols. It lists symbols without a static witness and checks literal dispatcher arguments through forwarding calls. A dispatch witness gives the key and its call-site location. HTTP witnesses follow supported JavaScript and TypeScript fetch helpers to an exact served method and route, its registration and handler, and the changed symbols reached by the handler. detail=candidates (default) keeps the broader signals below. Pass files (or the deprecated target alias) or a git range through base, `base_ref`, `head_ref`, or diff. Evidence: a changed test file; a changed source file's own tests (`in_file_tests`, with the test names); runner name overlap; a dependent within depth (default and maximum 6); a `dispatch_key`. A dispatch hub is a function whose calls fan out through 6 or more match or switch arms keyed by string literals, such as a tool registry: a suite that names, as a string literal, a key whose handler reaches the change gets `dispatch_key` (key, hub, via), and a suite that reaches the change only through the hub's file without naming such a key is a `hub_dependent`, listed by path in `weak_tests` and counted in `weak_total`, never in tests. `dispatch_keys` lists the reaching keys. A parent-directory mention (at least 5 characters, not generic such as src or tests) corroborates code evidence or introduces a suite when there is no stronger evidence for the changed file; suites order by their evidence's distance, strongest reason, reason count, then path. Each suite lists 3 reasons and `reasons_total`. status is `INCOMPLETE` when a bound in limits (`max_depth`, `max_nodes`, `max_work`, `max_symbols`, `max_tests`) cut a walk or the listed suites; `unindexed_files` are changed files the graph lacks. An empty tests array means no static match, not that the repository has no tests. `coverage_evidence`.present stays false: no per-test coverage is read. `max_tests` caps tests plus `weak_tests` (default 100, maximum 500); `max_nodes` caps the dependent walk (default 1000, maximum 2000) and 4 times it the symbol walk. Tests are not run.
 
 **`git_history`.** Bounded Git history from the object store; the git executable is not launched. path selects commits touching that file or directory; omit it for HEAD history. `history_truncated` true means a parent commit is missing (the shallow-clone boundary); a missing start object is still an error. Hitting `max_commits` leaves `history_truncated` false on a repository-wide walk; a file history also treats the scan cap as truncation. months limits repository history and revision picks the start commit. `include_analytics` adds hotspots and co-change by diffing every selected commit; `first_parent`, `min_pair_count`, `max_pairs`, and `top_n` tune it. `token_budget` trims commits from the tail. status COMPLETE means the walk answered.
 
@@ -490,7 +490,7 @@ These descriptions come from `tools/list` on MCP 1.17.20 with `--profile=all`. C
 
 **`list_endpoints`.** Inventory statically extracted HTTP endpoints as compact nodes: id, label, kind, language, and span. `max_results` and cursor page the list; `endpoints_total` is the full count and `has_more` says more exist. method and path filter it. An empty list means no extracted route, not a failure. Extraction covers hand-rolled method and pathname checks, a Next.js App Router file exporting an HTTP method (the URL comes from the file path), a Go struct embedding Unimplemented*Server (gRPC Service/Method), and a file whose first statement is "use server" (ACTION /path/name per exported function); page, layout, and route modules keep their own rules. `include_classified` adds hidden nodes.
 
-**`trace_endpoint`.** Resolve one HTTP endpoint to its handler and return the handler's bounded outgoing call `path`; `path` is required, and `method`, `match`, and `handler_file` narrow the candidates. The handler is the last name passed to the route registration (earlier names are middleware), the function a decorator or route attribute is written on, or the calls inside a function literal passed inline; handler reports resolution, ids, middleware and registered_at. Rows are ranked by call distance from the handler. A route mounted under a router prefix resolves by its full URL. A miss returns state NOT_FOUND, an empty `path`, and up to 25 available_endpoints labels. Several handlers return state AMBIGUOUS and candidates; pass `handler_file` to pick one, and a `handler_file` that matches several files is an error listing them. A route written only by test code is traced with test_sourced true and a note; production routes win over it. A registration whose handler the graph cannot resolve is state INCOMPLETE and shows only where it is registered. `max_depth` (default 4), `max_nodes` (default 30), `max_excerpts` (default 8), and `context_lines` bound the walk and the source excerpts; a capped walk is state INCOMPLETE with omitted_count. `response_detail` sets the row shape. `include_classified` adds hidden nodes. Dynamic dispatch that is not proved stays unresolved.
+**`trace_endpoint`.** Resolve one HTTP endpoint to its handler and return the handler's bounded outgoing call path; path is required, and method, match, and `handler_file` narrow the candidates. The handler is the last name passed to the route registration (earlier names are middleware), the function a decorator or route attribute is written on, the method value in a script route table, or the calls inside a function literal passed inline; handler reports resolution, ids, middleware and registered_at. Rows are ranked by call distance from the handler. A route mounted under a router prefix resolves by its full URL. A miss returns state NOT_FOUND, an empty path, and up to 25 available_endpoints labels. Several handlers return state AMBIGUOUS and candidates; pass `handler_file` to pick one, and a `handler_file` that matches several files is an error listing them. A route written only by test code is traced with test_sourced true and a note; production routes win over it. A registration whose handler the graph cannot resolve is state INCOMPLETE and shows only where it is registered. `max_depth` (default 4), `max_nodes` (default 30), `max_excerpts` (default 8), and `context_lines` bound the walk and the source excerpts; compact route tables default to 12 nodes and two short source windows; a capped walk is state INCOMPLETE with omitted_count. `token_budget` keeps the registration and resolved handler, then favors one static call chain. A cut is INCOMPLETE and a budget below the minimum evidence is an error. `response_detail` sets the row shape. `include_classified` adds hidden nodes. Dynamic dispatch that is not proved stays unresolved.
 
 **`rebuild_graph`.** Rebuild the in-memory graph of the active repository and store it on the session lane; no source file is written. Returns node and edge counts before and after, plus mode, precision, scope, `files_scanned`, and `files_parsed`. mode full (the default) parses every scanned file, no-tests drops test paths, and tests-only keeps only them. scope limits parsing to one repository-relative file or directory; an empty scope, an absolute path, or .. is an error, and a cut marks the snapshot incomplete. precision must be graph or omitted. A child repository argument rebuilds that child without moving the process pin. Call `graph_stats` for the census.
 
@@ -626,7 +626,7 @@ agent stays on the repository revision. It does not log into n8n.
   and `$env` values stay off the default graph and context.
 
 ```sh
-npx -y weavatrix@1.17.20 mcp . --profile=n8n
+npx -y weavatrix@1.17.21 mcp . --profile=n8n
 ```
 
 ### Dify (shipped in 1.13.0)
@@ -651,7 +651,7 @@ call the Dify console.
   inventory and context.
 
 ```sh
-npx -y weavatrix@1.17.20 mcp . --profile=dify
+npx -y weavatrix@1.17.21 mcp . --profile=dify
 ```
 
 ### Agent packages (shipped in 1.14.0)
@@ -667,7 +667,7 @@ keywords stay `undetermined`. Duplicate tool labels are
 `allowed-tools` is a declaration, not a proven call.
 
 ```sh
-npx -y weavatrix@1.17.20 mcp . --profile=agent
+npx -y weavatrix@1.17.21 mcp . --profile=agent
 ```
 
 ### Mermaid diagrams (shipped in 1.14.0)
@@ -681,7 +681,7 @@ Name match is not exact. `change_impact.documentation` is separate from
 production impact.
 
 ```sh
-npx -y weavatrix@1.17.20 mcp . --profile=diagram
+npx -y weavatrix@1.17.21 mcp . --profile=diagram
 ```
 
 ### Web3 integration (shipped in 1.15.0)
@@ -697,7 +697,7 @@ change can silently misdecode. ABI equality is not a live deployment
 proof. The engine does not compile contracts, call RPC, or open a wallet.
 
 ```sh
-npx -y weavatrix@1.17.20 mcp . --profile=web3
+npx -y weavatrix@1.17.21 mcp . --profile=web3
 ```
 
 ### Compared with adjacent tools
@@ -750,11 +750,11 @@ coding agent
     |
     | MCP over stdio
     v
-weavatrix 1.17.20
+weavatrix 1.17.21
     profile catalog · session refresh · filesystem watcher · MCP framing
     |
     v
-weavatrix-rust 2.17.18
+weavatrix-rust 2.17.23
     typed graph · analysis pipeline · 66 product operations including local CI, n8n, Dify, agent packages, Mermaid, and Web3
     |
     +-- weavatrix-scan      repository discovery and selection

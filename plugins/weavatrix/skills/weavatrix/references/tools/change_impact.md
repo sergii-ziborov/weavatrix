@@ -21,6 +21,7 @@ Static impact is not proof that selected behavior executed.
 - `output_format` ("text" | "json" | "structured", default "json") — text returns one JSON text block of the full payload, not a shorter summary; json returns structured output and mirrors that JSON into text, so the answer is about twice as large; structured drops the mirror and is the smaller payload when the client reads structuredContent.
 - `precision` ("graph").
 - `timeout_ms` (integer, min 0).
+- `token_budget` (integer, min 1). Fits the top-level answer: Git, documentation, changed-file and unresolved-seed rows go first, then far dependents. Changed symbols and the first production dependent stay; a budget below the minimum reply is an error.
 
 ## Minimal call
 

@@ -60,7 +60,7 @@ weavatrix mcp .
 ```toml
 [mcp_servers.weavatrix]
 command = "npx"
-args = ["-y", "weavatrix@1.17.20", "mcp", "."]
+args = ["-y", "weavatrix@1.17.21", "mcp", "."]
 ```
 
 Pass an absolute repository path when the Codex process cwd is not the project
@@ -69,7 +69,7 @@ you intend to analyze.
 ### Claude Code
 
 ```sh
-claude mcp add weavatrix -- npx -y weavatrix@1.17.20 mcp .
+claude mcp add weavatrix -- npx -y weavatrix@1.17.21 mcp .
 ```
 
 ### Cursor
@@ -82,7 +82,7 @@ the plugin for the same server name:
   "mcpServers": {
     "weavatrix": {
       "command": "npx",
-      "args": ["-y", "weavatrix@1.17.20", "mcp", "${workspaceFolder}", "--output-format=structured"]
+      "args": ["-y", "weavatrix@1.17.21", "mcp", "${workspaceFolder}", "--output-format=structured"]
     }
   }
 }
@@ -91,14 +91,14 @@ the plugin for the same server name:
 Profiles expose bounded views of the same engine:
 
 ```sh
-npx -y weavatrix@1.17.20 mcp . --profile=all
-npx -y weavatrix@1.17.20 mcp . --profile=code
-npx -y weavatrix@1.17.20 mcp . --profile=seo
-npx -y weavatrix@1.17.20 mcp . --profile=n8n
-npx -y weavatrix@1.17.20 mcp . --profile=dify
-npx -y weavatrix@1.17.20 mcp . --profile=agent
-npx -y weavatrix@1.17.20 mcp . --profile=diagram
-npx -y weavatrix@1.17.20 mcp . --profile=web3
+npx -y weavatrix@1.17.21 mcp . --profile=all
+npx -y weavatrix@1.17.21 mcp . --profile=code
+npx -y weavatrix@1.17.21 mcp . --profile=seo
+npx -y weavatrix@1.17.21 mcp . --profile=n8n
+npx -y weavatrix@1.17.21 mcp . --profile=dify
+npx -y weavatrix@1.17.21 mcp . --profile=agent
+npx -y weavatrix@1.17.21 mcp . --profile=diagram
+npx -y weavatrix@1.17.21 mcp . --profile=web3
 ```
 
 The package contains native binaries for Windows x64/arm64, macOS x64/arm64,
@@ -319,11 +319,11 @@ These are the descriptions the MCP `tools/list` response returns. Every call may
 
 **`get_dependents`.** Bounded transitive reverse blast radius: who depends on this symbol. Pass label for one symbol, or path for the declarations in that file. With both, an ambiguous label is the declaration that lives in that file. repository reads a child directory of the launch root and does not move the process pin. The seed and each dependent are id, label, kind, language, and span. depth and max_nodes bound the walk. precision, max_references, timeout_ms, and include_container_importers further bound it. A missing label is an error. An ambiguous label without a distinguishing path is an error that lists ids.
 
-**`change_impact`.** Read-only blast radius. files, or the deprecated target alias, names the files. A named file with no measured diff seeds its symbols as change file_scope: a hypothetical scope, and not a git edit. base, base_ref, head_ref, or diff selects a measured change instead. status stays COMPLETE when the tool ran. Read evidence_completeness and stop_reason. stop_reason MAX_NODES means the combined cap omitted nodes. max_nodes defaults to 40 and keeps production callers ahead of tests. depth bounds the walk. Impacted nodes are id, label, kind, language, and span. Measured coverage is not read. ci_protection is not included. precision, max_references, and timeout_ms further bound the walk.
+**`change_impact`.** Read-only blast radius. files, or the deprecated target alias, names the files. A named file with no measured diff seeds its symbols as change file_scope: a hypothetical scope, and not a git edit. base, base_ref, head_ref, or diff selects a measured change instead. status stays COMPLETE when the tool ran. Read evidence_completeness and stop_reason. stop_reason MAX_NODES means the combined cap omitted nodes. max_nodes defaults to 40 and keeps production callers ahead of tests. depth bounds the walk. Impacted nodes are id, label, kind, language, and span. Measured coverage is not read. ci_protection is not included. precision, max_references, and timeout_ms further bound the walk. token_budget fits the top-level answer: Git, documentation, changed-file and unresolved-seed rows go first, then dependents from the far end, while changed symbols and the first production dependent stay. Totals and omission counts describe the trimmed lists, and a budget below the smallest valid reply is an error.
 
 **`map_stacktrace`.** Map stack-trace text onto repository files and symbols. text is the raw trace and is required. A frame that names a file in this repository resolves when the line maps onto a node. Frames outside the repository stay unresolved. max_frames caps how many frames are parsed. This does not attach a debugger, fetch remote symbols, or execute code.
 
-**`select_tests`.** Select the test files a change most plausibly needs to run. Pass files, the deprecated target alias, or a git range through base, base_ref, head_ref, or diff. Ranking is static: a changed test file, name overlap, dependents within depth (default 3, maximum 6), and a parent-directory mention when that directory name is at least 5 characters and is not a generic name such as src or tests. An empty tests array means no static match. It does not mean the repository has no tests. coverage_evidence.present stays false, and the reason says no measured per-test coverage was consumed. max_tests caps the list (default 100, maximum 500). max_nodes caps the dependent walk (default 200). This tool does not run tests.
+**`select_tests`.** Select the test files a change most plausibly needs to run. Pass files, the deprecated target alias, or a git range through base, base_ref, head_ref, or diff. detail is candidates (the default) or plan. plan lists at most five tests (max_tests), starting with changed suites and then concrete calls to changed symbols, names the changes that have no static witness, proves a literal dispatcher key at its call site, and follows JavaScript and TypeScript fetch helpers to the exact served route, its registration and handler. Ranking in candidates mode is static: a changed test file, name overlap, dependents within depth (default 3, maximum 6), and a parent-directory mention when that directory name is at least 5 characters and is not a generic name such as src or tests. An empty tests array means no static match. It does not mean the repository has no tests. coverage_evidence.present stays false, and the reason says no measured per-test coverage was consumed. max_tests caps the list (default 100, maximum 500). max_nodes caps the dependent walk (default 200). This tool does not run tests.
 
 **`git_history`.** Bounded Git history read from the object store. The git executable is not launched. Pass path for commits that touch that file or directory; omit path for repository HEAD history. history_truncated true means a parent commit is missing, which is the shallow-clone boundary. It does not mean the start commit itself is missing: a missing start object is still an error. Hitting max_commits leaves history_truncated false on a repository-wide walk. A file history also treats the scan cap as truncation. months limits repository history. revision chooses the start commit. include_analytics adds hotspots and co-change and diffs every selected commit; omit it for the commit list. first_parent, min_pair_count, max_pairs, and top_n apply to analytics. token_budget trims commits from the tail. status COMPLETE means the walk answered.
 
@@ -371,7 +371,7 @@ These are the descriptions the MCP `tools/list` response returns. Every call may
 
 **`list_endpoints`.** Inventory statically extracted HTTP endpoints as compact nodes: id, label, kind, language, and span. Omit max_results to return every visible endpoint. Pass max_results to page the list; endpoints_total is the full count. method and path filter the inventory. repository reads a child directory of the launch root and does not move the process pin. An empty list means this tree has no extracted route. It does not mean the tool failed. Extraction includes hand-rolled method and pathname checks, a Next.js App Router file that exports an HTTP method (the URL comes from the file path), a Go struct that embeds Unimplemented*Server (gRPC Service/Method), and a file whose first statement is "use server" (ACTION /path/name for each exported function). Page, layout, and route modules stay on their own rules. include_classified adds hidden nodes.
 
-**`trace_endpoint`.** Resolve one HTTP endpoint and return its bounded call path. path is required. method is the exact method, such as GET or POST; a prefix such as PO does not match POST. match is exact (the default), prefix, or suffix. handler_file limits candidates to one repo-relative file or an unambiguous path suffix. A miss returns state NOT_FOUND, an empty path, and up to 25 available_endpoints labels. Several handlers return state AMBIGUOUS and candidates; pass handler_file to pick one. max_depth, max_nodes, max_excerpts, and context_lines bound the walk and the source excerpts. include_classified adds hidden nodes. Dynamic dispatch that is not proved stays unresolved.
+**`trace_endpoint`.** Resolve one HTTP endpoint and return its bounded call path. path is required. method is the exact method, such as GET or POST; a prefix such as PO does not match POST. match is exact (the default), prefix, or suffix. handler_file limits candidates to one repo-relative file or an unambiguous path suffix. A miss returns state NOT_FOUND, an empty path, and up to 25 available_endpoints labels. Several handlers return state AMBIGUOUS and candidates; pass handler_file to pick one. max_depth, max_nodes, max_excerpts, and context_lines bound the walk and the source excerpts. token_budget keeps the registration and the resolved handler, then one static call chain; a cut is INCOMPLETE and a budget below the minimum evidence is an error. A Bun route-table entry whose value is a function literal traces through the calls written inside it. include_classified adds hidden nodes. Dynamic dispatch that is not proved stays unresolved.
 
 **`rebuild_graph`.** Rebuild the derived in-memory graph for the active repository and store that state back on the session lane. No source file is written. The answer is the node and edge counts before and after, plus mode, precision, scope, files_scanned, and files_parsed. mode full is the default and parses every scanned file. no-tests drops test paths. tests-only keeps test paths. scope is an optional repository-relative file or directory; files outside it are not parsed. An empty scope, an absolute path, or .. is an error. precision is graph or omitted; any other value is an error. A cut that leaves files out marks the snapshot incomplete. Call graph_stats for the census. A child repository argument reads that child and does not move the process pin.
 
@@ -483,11 +483,11 @@ coding agent
     |
     | MCP over stdio
     v
-weavatrix 1.17.20
+weavatrix 1.17.21
     profile catalog · refresh · watcher · MCP framing
     |
     v
-weavatrix-rust 2.17.18
+weavatrix-rust 2.17.23
     typed graph · analysis · 66 product operations including local CI, n8n, Dify, agent packages, Mermaid, and Web3
 ```
 

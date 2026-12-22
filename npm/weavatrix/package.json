@@ -1,7 +1,7 @@
 {
   "name": "weavatrix",
-  "version": "1.17.20",
-  "weavatrixEngineVersion": "2.17.18",
+  "version": "1.17.21",
+  "weavatrixEngineVersion": "2.17.23",
   "description": "Native repository intelligence for coding agents: 66 MCP operations backed by typed evidence graphs, impact, architecture, local CI restrictions, APIs, Git, search, semantic links, n8n workflows, Dify apps, agent packages, Mermaid diagrams, and Web3 ABIs.",
   "author": "Sergii Ziborov <sergii.ziborov@gmail.com>",
   "license": "MIT",

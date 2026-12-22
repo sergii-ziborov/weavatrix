@@ -1,6 +1,6 @@
 [package]
 name = "weavatrix"
-version = "1.17.20"
+version = "1.17.21"
 edition = "2024"
 rust-version = "1.89"
 description = "Native MCP server for Weavatrix repository intelligence: 67 read-only evidence, impact, architecture, CI, API, Git, search, semantic, memory, n8n, Dify, agent-package, Mermaid, and Web3 operations"
@@ -32,7 +32,7 @@ path = "src/main.rs"
 blazingly-json = "0.1.0"
 mcport = "0.6.1"
 notify = "8.2.0"
-weavatrix-rust = { version = "2.17.18", features = ["full", "lang-rust"] }
+weavatrix-rust = { version = "2.17.23", features = ["full", "lang-rust"] }
 
 [build-dependencies]
 winresource = "0.1.20"

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.17.21 - 2026-12-22
+
+- Pin `weavatrix-rust` 2.17.23.
+- `change_impact` and `trace_endpoint` accept `token_budget`, and
+  `select_tests` accepts `detail` (`candidates` or `plan`). The catalog stays
+  66 tools. `change_impact` trims Git, documentation and changed-file rows
+  before any dependent and never drops an edited symbol. `trace_endpoint`
+  follows a Bun route-table entry written as a function literal.
+  `select_tests` plan gives revision-bound call paths, dispatcher keys and
+  exact served routes. `verified_change` compares health findings with the
+  base revision. A trailing slash is significant only for Bun route tables.
+- Describe the new arguments in the READMEs and the skill cards.
+
 ## 1.17.20 - 2026-11-30
 
 - Pin `weavatrix-rust` 2.17.18.

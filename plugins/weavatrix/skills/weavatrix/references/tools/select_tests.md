@@ -11,6 +11,7 @@ Rank the test suites most plausibly affected by a change; it selects tests but d
 - `base` (string).
 - `base_ref` (string).
 - `depth` (integer, min 0).
+- `detail` ("candidates" | "plan", default "candidates"). `plan` returns five tests by default with static call witnesses (dispatcher keys, exact served HTTP routes) and the symbols without one.
 - `diff` (string).
 - `files` (array<string>).
 - `head_ref` (string).

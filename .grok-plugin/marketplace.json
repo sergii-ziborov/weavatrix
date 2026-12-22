@@ -14,7 +14,7 @@
         "type": "local",
         "path": "./plugins/weavatrix"
       },
-      "version": "1.17.20",
+      "version": "1.17.21",
       "author": {
         "name": "Sergii Ziborov"
       },
